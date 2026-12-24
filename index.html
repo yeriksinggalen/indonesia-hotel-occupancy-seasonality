@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore verified BPS statistics on the seasonal and spatial patterns of Indonesian star-rated hotel room occupancy from 2023 to 2025.">
+  <meta name="theme-color" content="#102d3a">
+  <title>Seasonal and Spatial Patterns of Star-Rated Hotel Occupancy in Indonesia: Evidence from Provincial Monthly Data, 2023–2025</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#explorer">Skip to data explorer</a>
+<header class="topbar">
+  <div class="shell nav-shell">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ID<span>·</span></span><span>INDONESIA <b>OCCUPANCY ATLAS</b></span></a>
+    <nav aria-label="Research portal">
+      <a href="#explorer">Explore</a><a href="#seasonality">Seasonality</a><a href="#evidence">Figures</a><a href="#methods">Methods</a><a href="#downloads" class="nav-cta">Data &amp; code <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Research data companion <span class="pill">2023–2025</span></div>
+        <h1>Seasonal and Spatial Patterns of Star-Rated Hotel Occupancy in Indonesia:<span class="hero-subtitle">Evidence from Provincial Monthly Data, 2023–2025</span></h1>
+        <p>Explore the geography and calendar-month rhythm of room utilisation through verified Statistics Indonesia (BPS) observations, transparent panel definitions and reproducible methods.</p>
+        <div class="hero-actions"><a class="button primary" href="#explorer">Explore the interactive atlas <span aria-hidden="true">↓</span></a><a class="button secondary" href="#methods">Read the methodology</a></div>
+        <p class="hero-note">Research companion · Not an official BPS or journal website · No personal or individual hotel data</p>
+      </div>
+      <div class="hero-side" aria-label="Study scope">
+        <div class="hero-map"><img src="assets/hero.svg" alt="Original illustrated vector hotel, abstract coast and tropical scenery"><span>Illustrative graphic; not research evidence</span></div>
+        <div class="hero-stat-grid">
+          <div><strong>38</strong><span>Provinces in source inventory</span></div><div><strong>36</strong><span>Calendar months in full grid</span></div><div><strong>1,320</strong><span>Observed provincial TPK rates</span></div><div><strong>48</strong><span>Missing TPK cells retained</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="shell coverage-strip" aria-label="Scope clarification">
+    <div class="coverage-key"><span class="badge">SOURCE AUDIT</span><strong>96.49%</strong><p>of 1,368 expected occupancy cells are reported.</p></div>
+    <div><strong>1,152</strong><p>Main panel: 32 stable provinces × 36 months</p></div>
+    <div><strong>912</strong><p>Geographic sensitivity: 38 provinces × 24 months</p></div>
+    <div><strong>36</strong><p>Separate national benchmark months from BPS</p></div>
+  </section>
+  <section class="shell section" id="explorer">
+    <div class="section-heading"><div><div class="eyebrow">01 / Interactive explorer</div><h2>Explore provincial patterns</h2><p>Switch analytical scope, reference year and measure. Select a province on the map or in the table to inspect its actual pooled monthly profile.</p></div><span class="label">Descriptive analysis</span></div>
+    <div id="load-state" class="notice" role="status">Loading verified data and dated boundary reference…</div>
+    <div id="app" class="app" hidden>
+      <div class="filters" aria-label="Explorer filters">
+        <label>Analytical scope<select id="panel"><option value="main32">Main · 32 provinces, 2023–2025</option><option value="sensitivity32">Time-matched · 32 provinces, 2024–2025</option><option value="sensitivity38">Wider geography · 38 provinces, 2024–2025</option></select></label>
+        <label>Reference period<select id="year"><option value="all">All years in panel</option></select></label>
+        <label>Map measure<select id="metric"><option value="mean">Mean occupancy (%)</option><option value="amplitude">Seasonal amplitude (pp)</option></select></label>
+        <button class="button outline" id="reset">Reset filters</button>
+      </div>
+      <div id="scope-explanation" class="scope-explanation" aria-live="polite"></div>
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+      <div class="map-grid">
+        <article class="card map-card">
+          <div class="card-header"><div><h3 id="map-heading">Provincial choropleth</h3><p id="map-subheading"></p></div><span class="mapbadge">WGS 84 · indicative</span></div>
+          <div class="map-stage" id="map-stage">
+            <svg id="map" viewBox="0 0 1000 405" role="group" aria-label="Interactive map. Tab to a province, then Enter to select.">
+              <defs><pattern id="excluded-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e3e6e6"/><path d="M 0 0 L 0 7" stroke="#a7b4b6" stroke-width="1.5"/></pattern></defs>
+              <g id="gridlines" aria-hidden="true"></g><g id="provinces"></g>
+            </svg>
+            <div id="map-tip" role="tooltip" class="map-tip" hidden></div>
+          </div>
+          <div id="legend" class="legend" aria-label="Map legend"></div>
+          <p class="fine">Boundary reference © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (October 2026, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>); indicative geometry, not official historical boundaries. Fixed classes are consistent with original QGIS outputs. No tiles or imagery are fetched.</p>
+          <p class="fine"><a href="data/geometry-provenance.md">Geometry source, licence and derivation ↗</a></p>
+        </article>
+        <article class="card province-card">
+          <div class="card-header"><div><span class="eyebrow small">Province detail</span><h3 id="province-name">Select a province</h3><p id="province-context"></p></div></div>
+          <label class="province-select">Province<select id="province-select" aria-label="Select province"></select></label>
+          <div id="province-stats" class="province-stats"></div>
+          <div id="province-chart" class="chart compact" aria-label="Province monthly climatology"></div>
+          <p id="province-note" class="fine"></p>
+        </article>
+      </div>
+      <article class="card table-card">
+        <div class="card-header"><div><h3>Provincial comparison</h3><p id="table-description">Descriptive, equal-month summaries. Filter or select a province to inspect.</p></div><button id="download-filtered" class="button outline small-button">Download filtered CSV</button></div>
+        <div class="table-toolbar"><label>Search province<input type="search" id="search" placeholder="e.g. Bali" autocomplete="off"></label><label>Sort by<select id="sort"><option value="mean-desc">Mean occupancy ↓</option><option value="mean-asc">Mean occupancy ↑</option><option value="amplitude-desc">Range / amplitude ↓</option><option value="name">Province name A–Z</option></select></label><span id="table-count" aria-live="polite"></span></div>
+        <div class="table-scroll" role="region" aria-label="Filtered province statistics" tabindex="0"><table><thead><tr><th scope="col">Province</th><th scope="col">BPS code</th><th scope="col">Mean TPK (%)</th><th scope="col" id="amplitude-col">Seasonal amplitude (pp)</th><th scope="col">Peak month</th><th scope="col">Trough month</th></tr></thead><tbody id="province-table"></tbody></table></div>
+        <p class="fine">The comparison is geographic, not individual hotel performance. Missing/excluded provinces are represented on the map but not fabricated in the data table.</p>
+      </article>
+    </div>
+  </section>
+  <section class="shell section" id="seasonality">
+    <div class="section-heading"><div><div class="eyebrow">02 / Temporal evidence</div><h2>How does occupancy vary across months?</h2><p>Compare the three complete analytical panels and the official national series. The national figure is separate and does not equal the simple mean of provincial rates.</p></div></div>
+    <div class="temporal-grid">
+      <article class="card"><div class="card-header"><div><h3>Monthly occupancy by reference year</h3><p id="year-line-label">Selected panel · equal-weight provincial mean (%)</p></div></div><div id="year-chart" class="chart"></div><p class="fine">Shows calendar-month means within each year of the selected scope. Year selection affects provincial map and table, not this full-panel comparison.</p></article>
+      <article class="card"><div class="card-header"><div><h3>Seasonal index across three panels</h3><p>Province-year annual mean = 100; dimensionless index</p></div></div><div id="season-chart" class="chart"></div><p class="fine">Each panel uses its own valid scope and province-year baseline. A value above 100 indicates higher relative utilisation than that baseline, not a percentage-point gain.</p></article>
+      <article class="card"><div class="card-header"><div><h3>Official national occupancy series</h3><p>BPS INDONESIA row · monthly TPK (%)</p></div></div><div id="national-chart" class="chart"></div><p class="fine">National rates are reported by BPS directly. No provincial arithmetic averaging is used to construct them.</p></article>
+      <article class="card"><div class="card-header"><div><h3>Annual descriptive comparison</h3><p>Equal-weight province-month mean, not official annual TPK</p></div></div><div id="annual-chart" class="chart"></div><p class="fine">Scope and time period differ; use the same-period 32/38 comparison to assess geographic sensitivity. Each dot is based on reported months.</p></article>
+    </div>
+  </section>
+  <section class="shell section" id="evidence">
+    <div class="section-heading"><div><div class="eyebrow">03 / Original visual evidence</div><h2>Maps and analytical figures</h2><p>Original QGIS and Python outputs retain their original scale, units, titles and source attributions. Open the full-resolution figures independently.</p></div></div>
+    <div class="gallery">
+      <article class="figure-card"><a href="assets/maps/map-01-mean-main32.png" target="_blank" rel="noopener"><img src="assets/maps/map-01-mean-main32.png" loading="lazy" alt="Map 01: mean monthly room occupancy, 32 provinces, 2023–2025"></a><div><span class="figure-id">MAP 01 · MAIN</span><h3>Mean monthly occupancy</h3><p>32 provinces · 2023–2025</p><a href="assets/maps/map-01-mean-main32.png" download>Download original PNG ↓</a></div></article>
+      <article class="figure-card"><a href="assets/maps/map-02-amplitude-main32.png" target="_blank" rel="noopener"><img src="assets/maps/map-02-amplitude-main32.png" loading="lazy" alt="Map 02: seasonal amplitude, 32 provinces, 2023–2025"></a><div><span class="figure-id">MAP 02 · MAIN</span><h3>Seasonal amplitude</h3><p>32 provinces · 2023–2025</p><a href="assets/maps/map-02-amplitude-main32.png" download>Download original PNG ↓</a></div></article>
+      <article class="figure-card"><a href="assets/maps/map-03-mean-sensitivity38.png" target="_blank" rel="noopener"><img src="assets/maps/map-03-mean-sensitivity38.png" loading="lazy" alt="Map 03: mean room occupancy, 38 provinces, 2024–2025"></a><div><span class="figure-id">MAP 03 · SENSITIVITY</span><h3>Mean occupancy, wider scope</h3><p>38 provinces · 2024–2025</p><a href="assets/maps/map-03-mean-sensitivity38.png" download>Download original PNG ↓</a></div></article>
+      <article class="figure-card"><a href="assets/maps/map-04-amplitude-sensitivity38.png" target="_blank" rel="noopener"><img src="assets/maps/map-04-amplitude-sensitivity38.png" loading="lazy" alt="Map 04: seasonal amplitude, 38 provinces, 2024–2025"></a><div><span class="figure-id">MAP 04 · SENSITIVITY</span><h3>Amplitude, wider scope</h3><p>38 provinces · 2024–2025</p><a href="assets/maps/map-04-amplitude-sensitivity38.png" download>Download original PNG ↓</a></div></article>
+      <article class="figure-card"><a href="assets/plots/monthly-tpk.png" target="_blank" rel="noopener"><img src="assets/plots/monthly-tpk.png" loading="lazy" alt="Python time series chart of monthly mean hotel occupancy by year"></a><div><span class="figure-id">PLOT 01</span><h3>Monthly TPK by year</h3><a href="assets/plots/monthly-tpk.png" download>Download original PNG ↓</a></div></article>
+      <article class="figure-card"><a href="assets/plots/occupancy-amplitude.png" target="_blank" rel="noopener"><img src="assets/plots/occupancy-amplitude.png" loading="lazy" alt="Python plot comparing mean occupancy and seasonal amplitude across provinces"></a><div><span class="figure-id">PLOT 02</span><h3>Occupancy and amplitude</h3><a href="assets/plots/occupancy-amplitude.png" download>Download original PNG ↓</a></div></article>
+      <article class="figure-card"><a href="assets/plots/province-heatmap.png" target="_blank" rel="noopener"><img src="assets/plots/province-heatmap.png" loading="lazy" alt="Python heatmap showing provincial seasonal patterns by calendar month"></a><div><span class="figure-id">PLOT 03</span><h3>Provincial seasonality heatmap</h3><a href="assets/plots/province-heatmap.png" download>Download original PNG ↓</a></div></article>
+      <article class="figure-card"><a href="assets/plots/seasonal-index-sensitivity.png" target="_blank" rel="noopener"><img src="assets/plots/seasonal-index-sensitivity.png" loading="lazy" alt="Python comparison of three panel seasonal indices"></a><div><span class="figure-id">PLOT 04</span><h3>Seasonal index sensitivity</h3><a href="assets/plots/seasonal-index-sensitivity.png" download>Download original PNG ↓</a></div></article>
+    </div>
+    <p class="fine">Map outputs: BPS monthly star-rated TPK; boundary reference © OpenStreetMap contributors, ODbL 1.0, October 2026. Indicative boundaries, not historical or legal geometry. Plots: derived author analyses of reported BPS cells. No external map tile provider.</p>
+  </section>
+  <section class="shell section methods" id="methods">
+    <div class="section-heading"><div><div class="eyebrow">04 / Analytical methods</div><h2>Transparent by design</h2><p>From official source cells to three balanced panels. Reproducible calculations preserve the original statistical unit and explicitly document exclusions.</p></div></div>
+    <div class="methods-grid">
+      <article class="card"><h3>What the indicators mean</h3><dl class="definitions"><dt>Room occupancy rate (TPK)</dt><dd>Occupied room-nights ÷ available room-nights × 100; a relative utilisation ratio for star-rated hotels, not absolute room demand or revenue.</dd><dt>Mean occupancy</dt><dd>Arithmetic mean of reported monthly provincial TPK values. Equal observation weights, not available-room-night weights.</dd><dt>Seasonal amplitude</dt><dd>Highest minus lowest province-level pooled calendar-month mean TPK, in percentage points. For a selected year, the map instead reports the within-year observed monthly range.</dd><dt>Seasonal index</dt><dd>Monthly TPK divided by that province-year's annual monthly mean × 100. The pooled profiles average these indices.</dd><dt>Domestic tourism trips</dt><dd>MPD-derived estimates by destination province; not unique visitors, hotel guests or room nights.</dd></dl></article>
+      <article class="card"><h3>Scope and quality controls</h3><ol class="steps"><li><strong>Official extraction</strong><span>Six BPS exports: occupancy and domestic trips, three reference years each.</span></li><li><strong>Harmonise labels</strong><span>38/38 exact or documented alias matches to separate statistical and OSM keys.</span></li><li><strong>Preserve missingness</strong><span>48 unavailable TPK cells in four new Papua provinces in 2023; no imputation.</span></li><li><strong>Compare balanced panels</strong><span>1,152 main, 768 same-period and 912 wider-scope observations; 36 separate national months.</span></li><li><strong>Visualise &amp; validate</strong><span>Seasonal profiles, geographic distributions and sensitivity analyses; transparent limits.</span></li></ol></article>
+    </div>
+    <article class="card workflow"><div><h3>Methodological workflow</h3><p>Original editable Draw.io source is available for inspection. The diagram summarises source validation and analysis, not a substituted result.</p><a class="button outline" href="downloads/methodological-workflow.drawio" download>Download editable Draw.io ↓</a></div><a href="assets/plots/methodological-workflow.png" target="_blank" rel="noopener"><img src="assets/plots/methodological-workflow.png" loading="lazy" alt="Methodological workflow from BPS source data through validation, panels, methods and reproducibility"></a></article>
+    <article class="card association"><div class="card-header"><div><h3>Exploratory domestic-trip association</h3><p>Model coefficients translate a 10% increase in estimated trips into associated occupancy percentage-point difference; confidence intervals are shown. Not a causal estimate.</p></div></div><div class="table-scroll" role="region" aria-label="Association model results" tabindex="0"><table id="association-table"><thead><tr><th>Panel</th><th>Model specification</th><th>n</th><th>Associated change (pp)</th><th>95% CI (pp)</th><th>p-value</th></tr></thead><tbody></tbody></table></div><p class="fine">Results vary by specification and geographic scope. Primary province-and-date fixed-effect estimates do not establish an effect; compare two-way clustering and alternative specifications. No forecast or causal conclusion is made.</p></article>
+    <aside class="limits"><h3>Interpret with care</h3><ul><li>Three seasonal cycles are insufficient to establish a long-term trend; the later panel has only two.</li><li>Province means do not account for room capacity, hotel mix or individual booking behaviour.</li><li>The 2024 annual national TPK value differs by +0.07 percentage points between the dynamic table (52.63%) and annual publication (52.56%). The annual TPK column is excluded; no reconciliation claim is made.</li><li>The six Papua-region provinces are omitted from the main panel because of geographic and capacity comparability; four have 12 absent TPK cells in 2023.</li><li>Calendar effects, changes in capacity and MPD coverage are plausible contextual factors, not identified causes.</li></ul></aside>
+  </section>
+  <section class="shell section" id="downloads">
+    <div class="section-heading"><div><div class="eyebrow">05 / Data &amp; software availability</div><h2>Inspect, reproduce, cite</h2><p>Download the selected public statistical summaries and original analytical visuals. Reviewer-only appendices and copyrighted publications are not hosted here.</p></div></div>
+    <div class="downloads-grid" id="download-list"><a class="download-card" href="data/summary.json" download><span class="file-type">JSON</span><div><strong>Interactive dashboard data</strong><p>Verified aggregate panel summaries and model outputs</p></div><span aria-hidden="true">↓</span></a><a class="download-card" href="downloads/methodological-workflow.drawio" download><span class="file-type">XML</span><div><strong>Editable methodology diagram</strong><p>Original Draw.io file</p></div><span aria-hidden="true">↓</span></a></div>
+    <article class="card sources"><h3>Primary sources and terms</h3><div class="source-grid">
+      <a href="https://www.bps.go.id/id/statistics-table/2/MTIyIzI%3D/tingkat-penghunian-kamar-pada-hotel-bintang.html"><strong>BPS star-rated hotel occupancy</strong><span>Official monthly statistical table ↗</span></a>
+      <a href="https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html"><strong>BPS domestic tourism trips</strong><span>Official monthly destination-province table ↗</span></a>
+      <a href="https://www.bps.go.id/id/term-of-use"><strong>BPS terms of use</strong><span>Data attribution and reuse conditions ↗</span></a>
+      <a href="https://sirusa.bps.go.id/metadata/variabel/1daebd28-ccf4-6523-bf5d-be29ed0af891"><strong>BPS official province code metadata</strong><span>Statistical keys and names ↗</span></a>
+      <a href="https://www.bps.go.id/id/publication/2025/03/27/7b6799d8691464b3b01142a8/tingkat-penghunian-kamar-hotel-2024.html"><strong>Occupancy Rate of Hotel Room 2024</strong><span>Annual publication; contextual methodology ↗</span></a>
+      <a href="https://www.bps.go.id/id/publication/2026/04/30/06948320ebe75b7678b09c56/statistik-wisatawan-nusantara-2025.html"><strong>Domestic Tourism Statistics 2025</strong><span>Method and official rounded comparisons ↗</span></a>
+      <a href="https://github.com/ahsa29/kpu-osm-boundaries-2026/tree/c4d208a03a71553a1082f960ebdaa88c1d8e9389/data/2026-10-10b"><strong>Pinned OSM-derived geometry source</strong><span>October 2026 · ODbL 1.0 ↗</span></a>
+      <a href="https://opendatacommons.org/licenses/odbl/1-0/"><strong>Open Data Commons ODbL 1.0</strong><span>Geometry database licence ↗</span></a>
+    </div><p class="fine">BPS data accessed 24 December 2026. Official statistical summaries can be revised by the source publisher. Source links are provided for independent verification; no official agency endorsement is implied. Geometry licence applies separately from statistical content.</p></article>
+  </section>
+</main>
+<footer><div class="shell footer-grid"><div><strong>INDONESIA OCCUPANCY ATLAS</strong><p>Companion to a province-month study of star-rated hotels, 2023–2025.</p></div><div><p>Data: Statistics Indonesia (BPS). Boundary reference © OpenStreetMap contributors, ODbL 1.0.</p><a href="#top">Back to top ↑</a></div></div></footer>
+<noscript><p class="notice">JavaScript is required for interactive charts. All original figures and source links remain available above.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

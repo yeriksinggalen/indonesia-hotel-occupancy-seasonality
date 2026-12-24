@@ -1,0 +1,112 @@
+[
+  {
+    "path": "raw/BPS_TPK_Bintang_2023.csv",
+    "title": "Tingkat Penghunian Kamar pada Hotel Bintang, 2023",
+    "publisher": "Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MTIyIzI%3D/tingkat-penghunian-kamar-pada-hotel-bintang.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "56ff9569ec3a9f2857f03e6e6c8f78d4ad8084418a414024931c6fc37782d68f",
+    "bytes": 3342,
+    "kind": "unmodified BPS official aggregate CSV"
+  },
+  {
+    "path": "raw/BPS_TPK_Bintang_2024.csv",
+    "title": "Tingkat Penghunian Kamar pada Hotel Bintang, 2024",
+    "publisher": "Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MTIyIzI%3D/tingkat-penghunian-kamar-pada-hotel-bintang.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "2ab13dfa278a691b9b7068f376b426a45dc365c9d86f91c93a21cc5a22b91d74",
+    "bytes": 3703,
+    "kind": "unmodified BPS official aggregate CSV"
+  },
+  {
+    "path": "raw/BPS_TPK_Bintang_2025.csv",
+    "title": "Tingkat Penghunian Kamar pada Hotel Bintang, 2025",
+    "publisher": "Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MTIyIzI%3D/tingkat-penghunian-kamar-pada-hotel-bintang.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "d23ecb33e74d87198750c80d3fc0e57773e6896c0f1561bfda71c6533ba9a1ed",
+    "bytes": 3522,
+    "kind": "unmodified BPS official aggregate CSV"
+  },
+  {
+    "path": "raw/BPS_Wisnus_Tujuan_2023.csv",
+    "title": "Jumlah Perjalanan Wisatawan Nusantara Menurut Provinsi Tujuan (Perjalanan), 2023",
+    "publisher": "Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "1e9e31c0775a118d2b8042d15c89fe868d5fb78f6108bf5dc259f743f18b5fa7",
+    "bytes": 4443,
+    "kind": "unmodified BPS official aggregate CSV"
+  },
+  {
+    "path": "raw/BPS_Wisnus_Tujuan_2024.csv",
+    "title": "Jumlah Perjalanan Wisatawan Nusantara Menurut Provinsi Tujuan (Perjalanan), 2024",
+    "publisher": "Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "03497384d0d3f8766def3f266c64eeee4b4b326149a84d419383890f47901ac8",
+    "bytes": 4521,
+    "kind": "unmodified BPS official aggregate CSV"
+  },
+  {
+    "path": "raw/BPS_Wisnus_Tujuan_2025.csv",
+    "title": "Jumlah Perjalanan Wisatawan Nusantara Menurut Provinsi Tujuan (Perjalanan), 2025",
+    "publisher": "Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "05a573825bbe0034e25f968c31e2e91027c023b0a13408c1b9935dcd2fd34115",
+    "bytes": 4612,
+    "kind": "unmodified BPS official aggregate CSV"
+  },
+  {
+    "path": "processed/AJHT_BPS_Combined_32_Stable_Province_2023_2025.csv",
+    "title": "Study-derived combined monthly BPS panel: AJHT_BPS_Combined_32_Stable_Province_2023_2025",
+    "publisher": "Study authors; original sources Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MTIyIzI%3D/tingkat-penghunian-kamar-pada-hotel-bintang.html ; https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "9a9c97902cf2fc538e65a16460e4613dec2dbdbf903c8066cc54aa6d5657df7d",
+    "bytes": 123228,
+    "kind": "harmonized public aggregate province-month data"
+  },
+  {
+    "path": "processed/AJHT_BPS_Combined_38_Province_2023_2025.csv",
+    "title": "Study-derived combined monthly BPS panel: AJHT_BPS_Combined_38_Province_2023_2025",
+    "publisher": "Study authors; original sources Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MTIyIzI%3D/tingkat-penghunian-kamar-pada-hotel-bintang.html ; https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "6e370f81d0e320d37d93e179794b777a9a36739e642136707df022c57a490392",
+    "bytes": 145899,
+    "kind": "harmonized public aggregate province-month data"
+  },
+  {
+    "path": "processed/AJHT_BPS_Combined_38_Province_2024_2025.csv",
+    "title": "Study-derived combined monthly BPS panel: AJHT_BPS_Combined_38_Province_2024_2025",
+    "publisher": "Study authors; original sources Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MTIyIzI%3D/tingkat-penghunian-kamar-pada-hotel-bintang.html ; https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "9b66abbaf6eb9d6998b71fa38eb63ad2ec59600b2433e880388ac430ea9815cc",
+    "bytes": 97444,
+    "kind": "harmonized public aggregate province-month data"
+  },
+  {
+    "path": "processed/AJHT_BPS_Combined_National_2023_2025.csv",
+    "title": "Study-derived combined monthly BPS panel: AJHT_BPS_Combined_National_2023_2025",
+    "publisher": "Study authors; original sources Badan Pusat Statistik",
+    "source_url": "https://www.bps.go.id/id/statistics-table/2/MTIyIzI%3D/tingkat-penghunian-kamar-pada-hotel-bintang.html ; https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html",
+    "accessed_date": "2026-12-24",
+    "terms_url": "https://www.bps.go.id/id/term-of-use",
+    "sha256": "93b2316a502c4e22db23a238380ba1851e85d347c4fb1b9cc5dd0aa50ddbc815",
+    "bytes": 3838,
+    "kind": "harmonized public aggregate province-month data"
+  }
+]

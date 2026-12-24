@@ -1,0 +1,17 @@
+# Indonesia Occupancy Atlas
+
+Research companion for **Seasonal and Spatial Patterns of Star-Rated Hotel Occupancy in Indonesia: Evidence from Provincial Monthly Data, 2023–2025**.
+
+Open the published GitHub Pages site to explore provincial occupancy and seasonality, compare the three analytical panels, inspect calendar-month profiles and descriptive association estimates, and download the data, figures, editable methodological workflow and reproduction package.
+
+## Local use
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open `http://127.0.0.1:8000/`. HTTP serving is required for the browser to load the local data files. No API key, paid services, external scripts or map tiles are used.
+
+## Data and attribution
+
+- **Source:** Badan Pusat Statistik (BPS), official monthly star-rated hotel room occupancy and domestic-tourist-trip destination province aggregate tables, 2023–2025 (accessed 24 December 2026). Study-derived calculations are clearly distinguished from official national BPS rates. Source URLs, access dates, data definitions and redistribution conditions are documented in [data/README.md](data/README.md) and [the download register](data/download_manifest.csv).
+- **Geometry:** © OpenStreetMap contributors, indicative October 2026 reference geometry, Open Database License (ODbL) 1.0; see [geometry provenance](data/geometry-provenance.md) and [geometry licence](data/OSM-SOURCE-DATA-LICENSE.md). Display geometry is not an official historical boundary dataset. BPS statistical data and OSM geometry are kept separately.
+- Editorial illustration is an original illustrative graphic, not a research observation, photograph or real study site.
+
+This independent research companion is not an official BPS or journal website. No respondent records, individual hotel data, private information, or reviewer-only appendices are included.

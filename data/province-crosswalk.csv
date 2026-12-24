@@ -1,0 +1,39 @@
+osm_code,source_name,bps_code,bps_province,bps_TPK_label
+ID_AC,Aceh,11,Aceh,ACEH
+ID_SU,Sumatera Utara,12,Sumatera Utara,SUMATERA UTARA
+ID_SB,Sumatera Barat,13,Sumatera Barat,SUMATERA BARAT
+ID_RI,Riau,14,Riau,RIAU
+ID_JA,Jambi,15,Jambi,JAMBI
+ID_SS,Sumatera Selatan,16,Sumatera Selatan,SUMATERA SELATAN
+ID_BE,Bengkulu,17,Bengkulu,BENGKULU
+ID_LA,Lampung,18,Lampung,LAMPUNG
+ID_BB,Kepulauan Bangka Belitung,19,Kepulauan Bangka Belitung,KEP. BANGKA BELITUNG
+ID_KR,Kepulauan Riau,21,Kepulauan Riau,KEP. RIAU
+ID_JK,Daerah Khusus Jakarta,31,DKI Jakarta,DKI JAKARTA
+ID_JB,Jawa Barat,32,Jawa Barat,JAWA BARAT
+ID_JT,Jawa Tengah,33,Jawa Tengah,JAWA TENGAH
+ID_YO,Daerah Istimewa Yogyakarta,34,DI Yogyakarta,DI YOGYAKARTA
+ID_JI,Jawa Timur,35,Jawa Timur,JAWA TIMUR
+ID_BT,Banten,36,Banten,BANTEN
+ID_BA,Bali,51,Bali,BALI
+ID_NB,Nusa Tenggara Barat,52,Nusa Tenggara Barat,NUSA TENGGARA BARAT
+ID_NT,Nusa Tenggara Timur,53,Nusa Tenggara Timur,NUSA TENGGARA TIMUR
+ID_KB,Kalimantan Barat,61,Kalimantan Barat,KALIMANTAN BARAT
+ID_KT,Kalimantan Tengah,62,Kalimantan Tengah,KALIMANTAN TENGAH
+ID_KS,Kalimantan Selatan,63,Kalimantan Selatan,KALIMANTAN SELATAN
+ID_KI,Kalimantan Timur,64,Kalimantan Timur,KALIMANTAN TIMUR
+ID_KU,Kalimantan Utara,65,Kalimantan Utara,KALIMANTAN UTARA
+ID_SA,Sulawesi Utara,71,Sulawesi Utara,SULAWESI UTARA
+ID_ST,Sulawesi Tengah,72,Sulawesi Tengah,SULAWESI TENGAH
+ID_SN,Sulawesi Selatan,73,Sulawesi Selatan,SULAWESI SELATAN
+ID_SG,Sulawesi Tenggara,74,Sulawesi Tenggara,SULAWESI TENGGARA
+ID_GO,Gorontalo,75,Gorontalo,GORONTALO
+ID_SR,Sulawesi Barat,76,Sulawesi Barat,SULAWESI BARAT
+ID_MA,Maluku,81,Maluku,MALUKU
+ID_MU,Maluku Utara,82,Maluku Utara,MALUKU UTARA
+ID_PB,Papua Barat,91,Papua Barat,PAPUA BARAT
+ID_PD,Papua Barat Daya,92,Papua Barat Daya,PAPUA BARAT DAYA
+ID_PA,Papua,94,Papua,PAPUA
+ID_PS,Papua Selatan,95,Papua Selatan,PAPUA SELATAN
+ID_PT,Papua Tengah,96,Papua Tengah,PAPUA TENGAH
+ID_PE,Papua Pegunungan,97,Papua Pegunungan,PAPUA PEGUNUNGAN
