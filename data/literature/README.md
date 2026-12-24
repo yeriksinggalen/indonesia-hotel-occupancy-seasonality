@@ -1,0 +1,2 @@
+# Derived term map
+VOSviewer 1.6.20. Curated titles/abstracts of 26 documents; binary occurrence counting, minimum two documents per term. 98 candidates, 55 exclusions, 4 normalisations, 41 retained terms, six clusters, 318 links, total link strength 428. Network visual omits strength-one links for readability; native map and network files retain full derived links. Overlay colour represents average publication year, not a timeline or citation impact. This is not a systematic or Scopus-wide corpus. Raw corpus, titles, abstracts and reviewer-only evidence are excluded.

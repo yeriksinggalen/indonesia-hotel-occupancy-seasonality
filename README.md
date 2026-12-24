@@ -15,3 +15,5 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open `h
 - Editorial illustration is an original illustrative graphic, not a research observation, photograph or real study site.
 
 This independent research companion is not an official BPS or journal website. No respondent records, individual hotel data, private information, or reviewer-only appendices are included.
+
+The [literature map](data/literature/README.md) contains only derived, native VOSviewer 1.6.20 outputs from a curated set of 26 documents and does not represent a systematic or Scopus-wide corpus. Original titles and abstracts are excluded.

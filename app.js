@@ -149,7 +149,7 @@ function renderAssociation(){
  for(const r of data.association){const tr=el('tr');for(const v of [panelNames[r.panel],labels[r.specification]||r.specification,nfmt.format(r.n),fmt(r.pp_per_10pct_trips,3),fmt(r.ci95_low_per_10pct,3)+' to '+fmt(r.ci95_high_per_10pct,3),fmt(r.p_value,3)])tr.append(el('td',v));b.append(tr)}
 }
 function linkDownload(href,tag,title,desc){
- const a=el('a',undefined,'download-card');a.href=href;a.download='';const info=el('div');info.append(el('strong',title),el('p',desc));a.append(el('span',tag,'file-type'),info,el('span','↓'));$('download-list').append(a)
+ const a=el('a',undefined,'download-card');a.href=href;a.download=href.endsWith('ajht-reproduction.zip')?'AJHT - Data and Reproducibility Package.zip':href.endsWith('download_manifest.json')?'AJHT - Data Source and Checksum Register.json':'';const info=el('div');info.append(el('strong',title),el('p',desc));a.append(el('span',tag,'file-type'),info,el('span','↓'));$('download-list').append(a)
 }
 function renderDownloads(){
  linkDownload('downloads/ajht-reproduction.zip','ZIP','Statistical reproduction archive','BPS aggregate snapshots, prepared panel data, scripts, figures and source register');
@@ -177,3 +177,15 @@ async function init(){
  }catch(e){$('load-state').textContent='The interactive data could not be loaded or validated. Original figures and direct source links remain available. '+String(e.message||e);$('load-state').classList.add('error');console.error(e)}
 }
 init();
+
+// Consistent cyclic arrow-key navigation for the native literature radio group.
+document.querySelector('.lit-views')?.addEventListener('keydown', event => {
+  if (!event.target.matches('input[type="radio"][name="lit-view"]')) return;
+  const offsets = {ArrowLeft:-1, ArrowUp:-1, ArrowRight:1, ArrowDown:1};
+  if (!(event.key in offsets)) return;
+  event.preventDefault();
+  const radios = [...document.querySelectorAll('input[name="lit-view"]')];
+  const next = radios[(radios.indexOf(event.target) + offsets[event.key] + radios.length) % radios.length];
+  next.checked = true;
+  next.focus();
+});
